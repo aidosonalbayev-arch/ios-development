@@ -19,6 +19,21 @@ subprojects {
     project.evaluationDependsOn(":app")
 }
 
+// Плагиндер де компьютерде орнатылған NDK 30-ды қолдансын
+subprojects {
+    val setNdk = {
+        val android = project.extensions.findByName("android")
+        if (android is com.android.build.gradle.BaseExtension) {
+            android.ndkVersion = "30.0.16248370"
+        }
+    }
+    if (project.state.executed) {
+        setNdk()
+    } else {
+        project.afterEvaluate { setNdk() }
+    }
+}
+
 tasks.register<Delete>("clean") {
     delete(rootProject.layout.buildDirectory)
 }

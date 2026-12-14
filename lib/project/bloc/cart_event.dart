@@ -2,7 +2,6 @@ import 'package:equatable/equatable.dart';
 
 import '../models/product.dart';
 
-// Барлық себет оқиғаларының ата-класы
 abstract class CartEvent extends Equatable {
   const CartEvent();
 
@@ -10,7 +9,6 @@ abstract class CartEvent extends Equatable {
   List<Object> get props => [];
 }
 
-// Тауар қосу
 class AddProductEvent extends CartEvent {
   final Product product;
 
@@ -20,7 +18,6 @@ class AddProductEvent extends CartEvent {
   List<Object> get props => [product.id];
 }
 
-// Тауарды id арқылы өшіру
 class RemoveProductEvent extends CartEvent {
   final int productId;
 
@@ -30,7 +27,6 @@ class RemoveProductEvent extends CartEvent {
   List<Object> get props => [productId];
 }
 
-// Себетті толық тазалау
 class ClearCartEvent extends CartEvent {
   const ClearCartEvent();
 }

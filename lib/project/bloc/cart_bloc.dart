@@ -32,7 +32,6 @@ class CartBloc extends Bloc<CartEvent, CartState> {
     emit(const CartState());
   }
 
-  // Тізімнен жаңа state жасаймыз: жалпы баға мен санын есептейміз
   CartState makeState(List<Product> items) {
     double total = 0;
     for (Product item in items) {

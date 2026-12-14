@@ -27,11 +27,10 @@ void main() async {
 }
 
 final _router = GoRouter(
-  initialLocation: '/login', // қолданба Login экранынан басталады
+  initialLocation: '/login',
   routes: [
     GoRoute(path: '/login', builder: (context, state) => const LoginScreen()),
     GoRoute(path: '/', builder: (context, state) => const RootScreen()),
-    // Login-нан кейін бірден Shop (Catalog) табы ашылады
     GoRoute(
       path: '/shop',
       builder: (context, state) => const RootScreen(startIndex: 2),

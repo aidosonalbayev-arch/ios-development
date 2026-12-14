@@ -9,7 +9,6 @@ class CartState extends Equatable {
 
   const CartState({this.items = const [], this.totalPrice = 0, this.count = 0});
 
-  // Тауар осы себетте бар ма?
   bool isInCart(Product product) {
     for (Product item in items) {
       if (item.id == product.id) {
