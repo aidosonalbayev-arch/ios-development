@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_web_plugins/url_strategy.dart';
 import 'package:go_router/go_router.dart';
@@ -8,6 +10,7 @@ import 'bloc/auth_cubit.dart';
 import 'bloc/cart_bloc.dart';
 import 'models/app_settings.dart';
 import 'models/place.dart';
+import 'models/user_data.dart';
 import 'screens/cart_screen.dart';
 import 'screens/login_screen.dart';
 import 'screens/photo_diary_screen.dart';
@@ -23,11 +26,22 @@ void main() async {
   final prefs = await SharedPreferences.getInstance();
   isDarkMode.value = prefs.getBool(darkModeKey) ?? false;
 
+  // Бұрын кірген болса, Login-ды өткізіп, бірден басты бетті ашамыз
+  bool loggedIn = prefs.getBool(isLoggedInKey) ?? false;
+  String? userJson = prefs.getString(savedUserKey);
+  if (loggedIn && userJson != null) {
+    currentUser.value = UserData.fromJson(jsonDecode(userJson));
+    startPage = '/';
+  }
+
   runApp(const MyApp());
 }
 
+// Қолданба қай беттен ашылады (main ішінде өзгереді)
+String startPage = '/login';
+
 final _router = GoRouter(
-  initialLocation: '/login',
+  initialLocation: startPage,
   routes: [
     GoRoute(path: '/login', builder: (context, state) => const LoginScreen()),
     GoRoute(path: '/', builder: (context, state) => const RootScreen()),

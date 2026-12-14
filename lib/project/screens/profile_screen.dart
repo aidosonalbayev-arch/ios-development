@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
+import '../bloc/auth_cubit.dart';
 import '../models/user_data.dart';
 
 class ProfileScreen extends StatefulWidget {
@@ -17,8 +19,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
     context.push('/register');
   }
 
-  void logOut() {
-    currentUser.value = null;
+  Future<void> logOut() async {
+    await context.read<AuthCubit>().logout();
+    if (!mounted) return;
+    context.go('/login');
   }
 
   Widget buildGuest() {

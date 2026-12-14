@@ -1,6 +1,10 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
+import '../models/app_settings.dart';
 import '../models/user_data.dart';
 
 class RegisterScreen extends StatefulWidget {
@@ -78,7 +82,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
     return null;
   }
 
-  void submitForm() {
+  Future<void> submitForm() async {
     bool formIsValid = formKey.currentState!.validate();
 
     setState(() {
@@ -86,22 +90,21 @@ class _RegisterScreenState extends State<RegisterScreen> {
     });
 
     if (formIsValid && acceptTerms) {
-      debugPrint('--- Registration data ---');
-      debugPrint('Full name: ${nameController.text}');
-      debugPrint('Email: ${emailController.text}');
-      debugPrint('Password: ${passwordController.text}');
-      debugPrint('Role: $selectedRole');
-      debugPrint('City: $selectedCity');
-      debugPrint('Notifications: $notifications');
-      debugPrint('Trip budget: ${budget.round()}');
-      debugPrint('Terms accepted: $acceptTerms');
-
-      currentUser.value = UserData(
+      UserData user = UserData(
         name: nameController.text.trim(),
         email: emailController.text.trim(),
+        password: passwordController.text,
         city: selectedCity,
         notifications: notifications,
       );
+
+      // Пайдаланушыны телефон жадына сақтаймыз, енді Login осыны тексереді
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString(savedUserKey, jsonEncode(user.toJson()));
+      await prefs.setBool(isLoggedInKey, true);
+
+      currentUser.value = user;
+      if (!mounted) return;
 
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
@@ -112,11 +115,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
         ),
       );
 
-      if (Navigator.of(context).canPop()) {
-        Navigator.pop(context);
-      } else {
-        context.go('/');
-      }
+      // Тіркелген соң бірден басты бетке кіреміз
+      context.go('/');
     }
   }
 

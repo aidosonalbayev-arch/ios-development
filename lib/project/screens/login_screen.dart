@@ -51,7 +51,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  'student@narxoz.kz / 123456',
+                  'Log in with the account you registered',
                   textAlign: TextAlign.center,
                   style: TextStyle(color: Colors.grey.shade600),
                 ),
@@ -108,6 +108,12 @@ class _LoginScreenState extends State<LoginScreen> {
                       child: const Text('Login'),
                     );
                   },
+                ),
+                const SizedBox(height: 12),
+                // Аккаунт жоқ болса - Register экранына өтеміз
+                TextButton(
+                  onPressed: () => context.push('/register'),
+                  child: const Text("Don't have an account? Register"),
                 ),
               ],
             ),
