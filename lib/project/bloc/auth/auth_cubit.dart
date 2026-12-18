@@ -3,8 +3,8 @@ import 'dart:convert';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../models/app_settings.dart';
-import '../models/user_data.dart';
+import '../../models/app_settings.dart';
+import '../../models/user_data.dart';
 import 'auth_state.dart';
 
 class AuthCubit extends Cubit<AuthState> {

@@ -1,6 +1,6 @@
 import 'package:equatable/equatable.dart';
 
-import '../models/product.dart';
+import '../../models/product.dart';
 
 abstract class CartEvent extends Equatable {
   const CartEvent();

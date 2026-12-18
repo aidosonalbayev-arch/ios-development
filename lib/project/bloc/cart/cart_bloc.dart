@@ -1,6 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../models/product.dart';
+import '../../models/product.dart';
 import 'cart_event.dart';
 import 'cart_state.dart';
 
@@ -12,7 +12,6 @@ class CartBloc extends Bloc<CartEvent, CartState> {
   }
 
   void onAdd(AddProductEvent event, Emitter<CartState> emit) {
-    // Ескі тізімді өзгертпейміз, жаңа тізім жасаймыз (immutable)
     List<Product> newItems = List.from(state.items);
     newItems.add(event.product);
     emit(makeState(newItems));

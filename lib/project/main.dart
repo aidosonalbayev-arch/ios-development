@@ -6,8 +6,8 @@ import 'package:go_router/go_router.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'bloc/auth_cubit.dart';
-import 'bloc/cart_bloc.dart';
+import 'bloc/auth/auth_cubit.dart';
+import 'bloc/cart/cart_bloc.dart';
 import 'models/app_settings.dart';
 import 'models/place.dart';
 import 'models/user_data.dart';
@@ -26,7 +26,6 @@ void main() async {
   final prefs = await SharedPreferences.getInstance();
   isDarkMode.value = prefs.getBool(darkModeKey) ?? false;
 
-  // Бұрын кірген болса, Login-ды өткізіп, бірден басты бетті ашамыз
   bool loggedIn = prefs.getBool(isLoggedInKey) ?? false;
   String? userJson = prefs.getString(savedUserKey);
   if (loggedIn && userJson != null) {

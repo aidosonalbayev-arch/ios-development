@@ -1,6 +1,6 @@
 import 'package:equatable/equatable.dart';
 
-import '../models/product.dart';
+import '../../models/product.dart';
 
 class CartState extends Equatable {
   final List<Product> items;
